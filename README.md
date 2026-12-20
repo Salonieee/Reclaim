@@ -14,6 +14,16 @@ Lost items are usually reported in chat groups, where messages get buried and no
 - Contact emails are shared only between the two people of an approved claim
 - "My activity" page listing your posts and claims
 
+## Screenshots
+
+**Browse**
+
+![Browse page listing a found item](docs/screenshots/browse.png)
+
+**Claim review**
+
+![Item page with a pending claim and approve and reject buttons](docs/screenshots/claim.png)
+
 ## Technologies
 
 | Layer | Tools |
@@ -75,6 +85,15 @@ npm run dev
 
 Open http://localhost:5173.
 
+## Demo data
+
+```bash
+cd server
+npm run seed
+```
+
+This adds three demo users, seven items and four claims. Log in with `asha@example.com`, `ravi@example.com` or `meera@example.com`, using the password set in `server/scripts/seed.js`. Running it again resets only the demo records.
+
 ## Testing
 
 ```bash
@@ -100,6 +119,38 @@ The tests use a separate `reclaim_test` database, which they clear before and af
 | GET | `/api/items/:id/claims` | Yes | Owner sees all claims; others see their own |
 | GET | `/api/claims/mine` | Yes | Your claims |
 | PATCH | `/api/claims/:id` | Owner | Approve or reject |
+
+## AI development experience
+
+I used the Code0 VS Code extension (Auto, free model through OpenRouter) to understand the code, add a test, refactor a component and fix a bug. I treated its answers as suggestions to check, because one explanation left out a detail and one refactor broke a feature.
+
+### 1. Understanding the claim approval logic
+
+- **Asked:** how `decideClaim` in `claimController.js` works, and why it uses `findOneAndUpdate`.
+- **How it helped:** it walked through validation, the ownership check and the approval steps, and explained that putting `status: 'open'` in the query filter stops two approvals from both succeeding.
+- **What I verified:** I compared it with the code and noticed it left out that `updateMany` excludes the claim being approved (`_id: { $ne: claim._id }`).
+- **Outcome:** a clear understanding of the workflow, including the detail the answer missed.
+
+### 2. Testing duplicate claims
+
+- **Asked:** to write a test for claiming the same item twice, then run `npm test`.
+- **How it helped:** it added a test expecting `201` for the first claim and `409` for the second. Its first edit failed to apply, and it re-read the file before adding the test.
+- **What I verified:** I ran `npm test` and all 9 tests passed.
+- **Outcome:** a rule that had no test is now covered.
+
+### 3. Refactoring the filter bar
+
+- **Asked:** to move the filter bar in `Home.jsx` into its own component.
+- **How it helped:** it created `FilterBar.jsx` and updated `Home.jsx` to use it.
+- **What I verified:** I did not notice at first that search had stopped working. Code0 reported that all API tests passed, but those tests do not cover the frontend.
+- **Outcome:** a smaller `Home.jsx`, after the fix below. I also removed some unused code.
+
+### 4. Debugging the broken search
+
+- **Asked:** to fix the `TypeError` shown in the browser console when typing in the search box.
+- **How it helped:** it found that `FilterBar` passed a plain object to `onChange`, while `updateFilter` expects the event, and changed `FilterBar` to pass the event.
+- **What I verified:** I read the fix and understood why `event.target` was undefined.
+- **Outcome:** search and filters work again.
 
 ## Known limitations
 
