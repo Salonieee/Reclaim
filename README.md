@@ -14,6 +14,12 @@ Lost items are usually reported in chat groups, where messages get buried and no
 - Contact emails are shared only between the two people of an approved claim
 - "My activity" page listing your posts and claims
 
+## Demo video
+
+[▶ Watch the walkthrough (about 3 minutes, with sound)](docs/demo/reclaim-walkthrough.mp4)
+
+It shows every feature with captions and a text-to-speech voiceover.
+
 ## Screenshots
 
 **Browse**
