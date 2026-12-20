@@ -104,6 +104,17 @@ test('claim workflow: approve returns the item and shares contacts', async () =>
   assert.equal(byName.ravi.item.postedBy.email, undefined);
 });
 
+test('claiming the same item twice by the same user is rejected', async () => {
+  const item = await api.post('/api/items').set(auth(users.asha)).send(newItem).expect(201);
+  const id = item.body._id;
+
+  const claim = () =>
+    api.post(`/api/items/${id}/claims`).set(auth(users.ravi)).send({ message: 'It is mine' });
+
+  await claim().expect(201);
+  await claim().expect(409);
+});
+
 test('bad ids and unknown routes return clean errors', async () => {
   await api.get('/api/items/not-an-id').expect(400);
   await api.get('/api/items/000000000000000000000000').expect(404);
