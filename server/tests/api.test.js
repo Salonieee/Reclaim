@@ -101,6 +101,7 @@ test('claim workflow: approve returns the item and shares contacts', async () =>
   assert.equal(byName.meera.status, 'rejected');
   assert.equal(byName.meera.claimant.email, undefined);
   assert.equal(byName.ravi.claimant.email, 'ravi@example.com');
+  assert.equal(byName.ravi.item.postedBy.email, undefined);
 });
 
 test('bad ids and unknown routes return clean errors', async () => {

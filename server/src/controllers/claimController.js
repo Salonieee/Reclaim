@@ -10,7 +10,7 @@ function withContacts(claim, viewerId) {
   const approved = data.status === 'approved';
 
   if (data.claimant?.email && !(approved && isPoster)) delete data.claimant.email;
-  if (poster?.email && !approved) delete poster.email;
+  if (poster?.email && !(approved && !isPoster)) delete poster.email;
   return data;
 }
 
