@@ -7,7 +7,8 @@
   "scripts": {
     "test": "node --test",
     "start": "node --env-file=.env src/server.js",
-    "dev": "node --watch --env-file=.env src/server.js"
+    "dev": "node --watch --env-file=.env src/server.js",
+    "seed": "node --env-file=.env scripts/seed.js"
   },
   "type": "module",
   "private": "true",
