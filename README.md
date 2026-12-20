@@ -24,6 +24,10 @@ Lost items are usually reported in chat groups, where messages get buried and no
 
 ![Item page with a pending claim and approve and reject buttons](docs/screenshots/claim.png)
 
+**My activity**
+
+![My activity page showing posts and claims](docs/screenshots/activity.png)
+
 ## Technologies
 
 | Layer | Tools |
